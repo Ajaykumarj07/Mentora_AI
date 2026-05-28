@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* 
+  Custom Root Variables for Mentora AI
+  Theme: Dark background, Purple-blue gradients, AI startup style
+*/
+@theme {
+  --color-background: #0B0E14; /* Deep futuristic dark */
+  --color-surface: #151A25; /* Slightly lighter surface for glassmorphism base */
+  
+  --color-primary-base: #6366F1; /* Indigo */
+  --color-primary-hover: #4F46E5;
+  --color-secondary-base: #8B5CF6; /* Purple */
+  --color-accent-base: #06B6D4; /* Cyan/Blue accent */
+  
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-glass: rgba(21, 26, 37, 0.7);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+    /* Subtle background mesh or gradient */
+    background-image: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.15), transparent 40%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Utilities */
+  .glass-panel {
+    @apply bg-glass backdrop-blur-md border border-border rounded-2xl shadow-xl;
+  }
+
+  /* Gradient Text Utility */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-base via-secondary-base to-accent-base;
+  }
+
+  /* Standard Input Styling */
+  .input-field {
+    @apply w-full bg-surface border border-border rounded-lg px-4 py-3 text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-base/50 focus:border-primary-base transition-all;
+  }
+
+  /* Standard Button Styling */
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-primary-base to-secondary-base text-white font-medium rounded-lg px-6 py-3 shadow-[0_0_15px_rgba(99,102,241,0.5)] hover:shadow-[0_0_25px_rgba(139,92,246,0.6)] transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-surface border border-border text-white font-medium rounded-lg px-6 py-3 hover:bg-white/5 transition-all duration-300;
+  }
+}
